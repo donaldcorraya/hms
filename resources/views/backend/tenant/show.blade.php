@@ -277,6 +277,7 @@
                     <div class="row mb-4">
                         <div class="col-12">
                             <h6 class="text-primary mb-3"><i class="bi bi-lightning"></i> Electric Meter Bills</h6>
+
                             @if($tenant->flat->count() > 0)
                                 @php
                                     $hasElectricBills = false;
@@ -289,6 +290,16 @@
                                 @endphp
 
                                 @if($hasElectricBills)
+                                    @foreach($tenant->flat as $flatDetails)
+                                        @if($flatDetails->electricityBills)
+                                            <div class="alert alert-light border mb-3">
+                                                <strong><i class="bi bi-speedometer2"></i> Meter Information:</strong> 
+                                                Meter Number: <span class="badge bg-primary">{{ $flatDetails->electricityBills->meter_number ?? 'N/A' }}</span> | 
+                                                Account Number: <span class="badge bg-info">{{ $flatDetails->electricityBills->account_number ?? 'N/A' }}</span>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                    
                                     <div class="table-responsive">
                                         <table class="table table-striped table-bordered">
                                             <thead class="table-light">

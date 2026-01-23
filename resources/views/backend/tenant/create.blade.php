@@ -65,29 +65,23 @@
                             </div>
 
                             <div class="col-md-12">
-                                <label>Flat No.</label>
-                                <select name="flat_id" class="form-select">
-                                    <option value="">Select</option>
-                                    @foreach($flats as $flat)
-                                    <option value="{{ $flat->id }}">{{ $flat->name }} - {{ $flat->description }}</option>
-                                    @endforeach
-                                </select>
-                                @error('flat_id')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
+                                <label>House</label>
+                <select name="house_id" id="house_id" class="form-select">
+                    <option value="">Select...</option>
+                    @foreach($houses as $house)
+                    <option value="{{ $house->id }}" {{ old('house_id') == $house->id ? 'selected' : '' }}>{{ $house->name }}</option>
+                    @endforeach
+                </select>
+                @error('house_id')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+            </div>
 
-                            <div class="col-md-12">
-                                <select name="house_id" class="form-select">
-                                    <option selected>Select...</option>
-                                    @foreach($houses as $house)
-                                    <option value="{{ $house->id }}">{{ $house->name }}</option>
-                                    @endforeach
-                                </select>
-                                @error('units')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
+            <div class="col-md-12">
+                <label>Flat No.</label>
+                <select name="flat_id" id="flat_id" class="form-select">
+                    <option value="">Select house first</option>
+                                    
 
                             <div class="col-md-12">
                                 <label>Move in date</label>
@@ -117,4 +111,47 @@
         </div>
     </section>
 
+@endsection
+
+@section('scripts')
+<script>
+    $(document).ready(function() {
+        // Handle house selection change
+        $('#house_id').on('change', function() {
+            var houseId = $(this).val();
+            var flatSelect = $('#flat_id');
+            // Reset flat dropdown
+            flatSelect.html('<option value="">Loading...</option>');
+            flatSelect.prop('disabled', true);
+            if(houseId) {
+                // Fetch available flats for selected house
+                $.ajax({
+                    url: '{{ url("/flats/available") }}/' + houseId,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        flatSelect.html('<option value="">Select Flat</option>');
+                        if(response.success && response.flats.length > 0) {
+                            $.each(response.flats, function(index, flat) {
+                                var description = flat.description ? ' - ' + flat.description : '';
+                                flatSelect.append('<option value="' + flat.id + '">' + flat.name + description + '</option>');
+                            });
+                            flatSelect.prop('disabled', false);
+                        } else {
+                            flatSelect.html('<option value="">No available flats</option>');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching flats:', error);
+                        flatSelect.html('<option value="">Error loading flats</option>');
+                        alert('Failed to load flats. Please try again.');
+                    }
+                });
+            } else {
+                flatSelect.html('<option value="">Select house first</option>');
+                flatSelect.prop('disabled', false);
+            }
+        });
+    });
+</script>
 @endsection

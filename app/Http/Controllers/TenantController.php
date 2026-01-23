@@ -31,8 +31,8 @@ class TenantController extends Controller
      */
     public function create()
     {
-        $houses = House::paginate(10);
-        $flats = FlatModel::where('is_active', 0)->get();
+        $houses = House::all();
+        $flats = collect(); // Empty collection, flats will be loaded via AJAX
         return view('backend.tenant.create', compact('houses', 'flats'));
     }
 
@@ -108,6 +108,29 @@ class TenantController extends Controller
     {
         $this->service->delete($tenant);
         return redirect()->route('tenants.index')->with('success', 'Deleted');
+    }
+
+    /**
+     * Get available flats for a specific house
+     */
+    public function getAvailableFlats($house_id)
+    {
+        try {
+            $flats = FlatModel::where('house_id', $house_id)
+                ->where('is_active', 1)
+                ->whereNull('tenant_id')
+                ->get(['id', 'name', 'description']);
+            
+            return response()->json([
+                'success' => true,
+                'flats' => $flats
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
     }
 
     public function getTenentFlatDetails(FlatModel $id){

@@ -550,5 +550,6 @@
     <script src="{{ asset('assets/js/main.js') }}"></script>
     <script src="{{ asset('assets/js/custom_js.js') }}"></script>
 </body>
+@yield('scripts')
 
 </html>

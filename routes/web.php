@@ -39,6 +39,7 @@ Route::middleware('admin')->group(function(){
     Route::resource('flats', FlatController::class);
     Route::get('/flat-list/{id}', [FlatController::class, 'flatList'])->name('flat.list');
     Route::get('/flat-details/{id}', [FlatController::class, 'flatDetails'])->name('flat.details');
+    Route::get('/flats/available/{house_id}', [TenantController::class, 'getAvailableFlats'])->name('flats.available');
     Route::resource('electricitys', ElectricMeterController::class);
     Route::get('electric-bill-create', [ElectricMeterController::class, 'billCreate'])->name('electric.bill.create');
     Route::post('electric-bill-store', [ElectricMeterController::class, 'billStore'])->name('electric.bill.store');
