@@ -122,14 +122,29 @@ class TenantService
 
 
     function delete($tenant){
-        if (file_exists($tenant['image'])) {
-            unlink($tenant['image']);
+        // Delete image file if exists
+        if (!empty($tenant->image)) {
+            $imagePath = public_path($tenant->image);
+            if (file_exists($imagePath)) {
+                unlink($imagePath);
+            }
         }
 
-        if (file_exists($tenant['nid'])) {
-            unlink($tenant['nid']);
+        // Delete nid file if exists
+        if (!empty($tenant->nid)) {
+            $nidPath = public_path($tenant->nid);
+            if (file_exists($nidPath)) {
+                unlink($nidPath);
+            }
         }
-        
+
+        // Set tenant_id to null for the flat assigned to this tenant
+        $flat = \App\Models\FlatModel::where('tenant_id', $tenant->id)->first();
+        if ($flat) {
+            $flat->tenant_id = null;
+            $flat->save();
+        }
+
         $tenant->delete();
     }
 }
