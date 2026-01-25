@@ -104,7 +104,7 @@
 
                     <!-- Tenant Information Section -->
                     <div class="row mb-4">
-                        <div class="col-md-8">
+                        <div class="col-md-4">
                             <h6 class="text-primary mb-3"><i class="bi bi-person"></i> Personal Information</h6>
                             <table class="table table-bordered">
                                 <tbody>
@@ -120,26 +120,42 @@
                                         <th>Phone</th>
                                         <td>{{ $tenant->phone }}</td>
                                     </tr>
-                                    <tr>
-                                        <th>NID</th>
-                                        <td>{{ $tenant->nid ?? 'N/A' }}</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
                         <div class="col-md-4">
-                            @if($tenant->image)
-                                <h6 class="text-primary mb-3"><i class="bi bi-image"></i> Photo</h6>
-                                <img src="{{ asset($tenant->image) }}" 
-                                     alt="Tenant Photo" 
-                                     class="thumbnail img-fluid rounded" 
-                                     onclick="openLightbox(this.src)">
-                            @else
-                                <div class="text-center p-4 bg-light rounded">
-                                    <i class="bi bi-person-circle" style="font-size: 120px; color: #ccc;"></i>
-                                    <p class="text-muted mt-2">No photo available</p>
+                            <div class="card mb-3 shadow-sm">
+                                <div class="card-body">
+                                    <h6 class="text-primary mb-3"><i class="bi bi-image"></i> Tenant Photo</h6>
+                                    @if($tenant->image)
+                                        <img src="{{ asset($tenant->image) }}" 
+                                             alt="Tenant Photo" 
+                                             class="thumbnail img-fluid rounded mb-3" 
+                                             onclick="openLightbox(this.src)">
+                                    @else
+                                        <div class="text-center p-4 bg-light rounded mb-3">
+                                            <i class="bi bi-person-circle" style="font-size: 120px; color: #ccc;"></i>
+                                            <p class="text-muted mt-2">No photo available</p>
+                                        </div>
+                                    @endif
+                                    
                                 </div>
-                            @endif
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <h6 class="text-primary mb-3"><i class="bi bi-card-image"></i> NID Card Photo</h6>
+                                    @if($tenant->nid)
+                                        <img src="{{ asset($tenant->nid) }}"
+                                             alt="NID Card Photo"
+                                             class="thumbnail img-fluid rounded mb-2"
+                                             onclick="openLightbox(this.src)">
+                                    @else
+                                        <div class="text-center p-4 bg-light rounded">
+                                            <i class="bi bi-card-heading" style="font-size: 120px; color: #ccc;"></i>
+                                            <p class="text-muted mt-2">No NID card photo available</p>
+                                        </div>
+                                    @endif
                         </div>
                     </div>
 
